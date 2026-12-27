@@ -7,11 +7,11 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "vite src --config src/vite.config.js",
+    "dev": "node node_modules/vite/bin/vite.js src --config src/vite.config.js",
     "server": "node server/index.js",
     "start": "node server/index.js",
-    "build": "vite build src --config src/vite.config.js --outDir ../dist --emptyOutDir",
-    "preview": "vite preview"
+    "build": "node node_modules/vite/bin/vite.js build src --config src/vite.config.js --outDir ../dist --emptyOutDir",
+    "preview": "node node_modules/vite/bin/vite.js preview"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
