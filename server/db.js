@@ -7,7 +7,9 @@ import { NORMAL_WORDS } from '../src/data/normalWordsData.js'
 import { PROFESSIONAL_WORDS } from '../src/data/professionalWordsData.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const DB_PATH = path.join(__dirname, 'vocabbridge.db')
+const DB_PATH = process.env.VERCEL
+  ? '/tmp/vocabbridge.db'
+  : path.join(__dirname, 'vocabbridge.db')
 
 export const db = new DatabaseSync(DB_PATH)
 db.exec('PRAGMA journal_mode = WAL;')

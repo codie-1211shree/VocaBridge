@@ -945,7 +945,11 @@ async function handleRequest(req, res) {
   }
 }
 
-const server = http.createServer(handleRequest)
-server.listen(PORT, () => {
-  console.log(`VocabBridge API Server running on http://localhost:${PORT} (SQLite DB ready, ${ALL_WORDS.length} words loaded)`)
-})
+export default handleRequest
+
+if (!process.env.VERCEL) {
+  const server = http.createServer(handleRequest)
+  server.listen(PORT, () => {
+    console.log(`VocabBridge API Server running on http://localhost:${PORT} (SQLite DB ready, ${ALL_WORDS.length} words loaded)`)
+  })
+}
